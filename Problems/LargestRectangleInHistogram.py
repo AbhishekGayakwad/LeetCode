@@ -1,0 +1,26 @@
+class Solution:
+    def largestRectangleArea(self, heights: list[int]) -> int:
+        stack=[]
+        maxarea=0
+
+        for i in range(len(heights) + 1 ):
+            while stack and (i == len(heights) or heights[stack[-1]] > heights[i]):
+                   height= heights[stack.pop()]
+                   if not stack:
+                       width = i
+                   else:
+                        width = i - stack[-1]- 1
+
+                   area = height * width
+                   maxarea = max(maxarea,area)
+            stack.append(i)
+
+        return maxarea
+
+
+
+
+
+c = Solution()
+heights=[0,9]
+print(c.largestRectangleArea(heights))
