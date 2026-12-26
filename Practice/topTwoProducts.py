@@ -4,7 +4,10 @@ transactions = [
     ("Laptop", 60000),
     ("Mobile", 25000),
     ("Laptop", 40000),
-    ("Mobile", 30000)
+    ("Mobile", 30000),
+    ("Mobile", 1),
+    ("Mobile",1000000),
+    ("Mobile",1000000)
 ]
 transaction_dict = {}
 for entries in transactions:
@@ -17,6 +20,10 @@ for entries in transactions:
         if len(transaction_dict[item])>=2:
             transaction_dict[item].pop()
         transaction_dict[item].insert(0,price)
+    elif item in transaction_dict and transaction_dict[item][0]<=price:
+        if len(transaction_dict[item])>=2:
+            transaction_dict[item].pop()
+        transaction_dict[item].insert(-1,price)
 
 
 
